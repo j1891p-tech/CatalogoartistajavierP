@@ -1,0 +1,5 @@
+Catálogo web
+
+Sube a tu repositorio de GitHub el archivo index.html y la carpeta fotos COMPLETA,
+en el mismo lugar donde está tu index.html actual.
+Arrastra la carpeta fotos a «Add files via upload»: GitHub conserva la carpeta.
