@@ -1,0 +1,310 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="referrer" content="strict-origin-when-cross-origin"><title>Catálogo de óleos · Javier Parra · Arte al óleo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--wall:#211d19;--linen:#f4efe6;--ink:#272019;--ochre:#b07d33;--line:#d8cdba}
+*{box-sizing:border-box}body{margin:0;background:var(--wall);color:var(--linen);font-family:"Inter",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+header{text-align:center;padding:40px 20px 8px}header .eyebrow{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--ochre)}
+header h1{font-family:"Fraunces",serif;font-weight:600;font-size:clamp(30px,7vw,46px);margin:8px 0 0}
+header p.sub{color:#9b8e7c;margin:8px 0 0;font-size:14px}
+.home{max-width:1000px;margin:0 auto;padding:22px 18px 50px}
+.home-btns{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.big{position:relative;min-height:210px;border:none;border-radius:18px;overflow:hidden;cursor:pointer;background-size:cover;background-position:center;padding:0;display:block;width:100%}
+.big .ov{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;padding:20px;background:linear-gradient(180deg,rgba(0,0,0,.05) 25%,rgba(0,0,0,.8));text-align:left}
+.big .lbl{font-family:"Fraunces",serif;font-size:26px;font-weight:600;color:#fff}
+.big .cnt{font-size:13px;color:#ecd9b6;letter-spacing:.04em}
+.big:active{transform:scale(.99)}
+.sec{display:none;max-width:1120px;margin:0 auto;padding:14px 18px 50px}
+.back{position:sticky;top:10px;z-index:6;background:#2b2621;color:var(--linen);border:1px solid #4a423a;border-radius:30px;padding:9px 16px;font-size:14px;font-family:inherit;cursor:pointer;margin-bottom:8px}
+.back:hover{background:var(--ochre);color:#241c10}
+.sec h2{font-family:"Fraunces",serif;font-size:clamp(24px,5vw,34px);font-weight:600;margin:10px 0 6px}
+.sintro{color:#cdbfad;max-width:760px;margin:4px 0 22px;font-size:15px;white-space:pre-wrap}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:24px}
+.ob{margin:0;background:var(--linen);color:var(--ink);border-radius:14px;overflow:hidden;position:relative;box-shadow:0 10px 26px rgba(0,0,0,.35)}
+.ob .no{position:absolute;top:10px;left:10px;background:var(--ink);color:var(--linen);font-family:"Fraunces",serif;font-size:12px;padding:3px 9px;border-radius:18px}
+.ob .ph{background:#efe7d8;padding:14px}.ob img{display:block;width:100%;height:260px;object-fit:contain;cursor:zoom-in}
+.ob figcaption{padding:13px 15px 17px;font-size:14px;line-height:1.5;border-top:1px solid var(--line);white-space:pre-wrap}
+.reel{text-decoration:none;display:inline-flex;align-items:center;gap:6px;margin-top:10px;background:var(--ink);color:var(--linen);border:none;border-radius:30px;padding:8px 15px;font-family:inherit;font-size:13px;font-weight:500;cursor:pointer}
+.reel:hover{background:var(--ochre);color:#241c10}
+footer{border-top:1px solid #3a332c;margin-top:20px;padding:30px 22px 46px;text-align:center;color:#cdbfad;font-size:14px;line-height:1.7}
+footer .t{font-family:"Fraunces",serif;color:var(--linen);font-size:18px;margin-bottom:4px}
+footer .links{margin-top:14px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+footer .links a{color:#241c10;background:var(--ochre);text-decoration:none;border-radius:30px;padding:9px 16px;font-weight:500;font-size:14px}
+footer .links a.wa{background:#e9dcc4}
+footer .links a{display:inline-flex;align-items:center;gap:8px}
+footer .links a.map{background:#f4efe6}
+footer .soc{margin-top:14px;display:flex;gap:12px;justify-content:center}
+footer .soc a{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:#2b2621;border:1px solid #4a423a;color:var(--linen);text-decoration:none;transition:.15s}
+footer .soc a:hover{background:var(--ochre);color:#241c10;border-color:var(--ochre)}
+footer .soc svg{width:21px;height:21px}
+@media(max-width:560px){.home-btns{grid-template-columns:1fr}.big{min-height:180px}.ob img{height:230px}.gal{grid-template-columns:1fr}}
+#lb,#rv{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.94);display:none;touch-action:none}
+#lb.open,#rv.open{display:block}
+#lb .x,#rv .x{position:absolute;top:14px;right:16px;z-index:2;width:44px;height:44px;border-radius:50%;border:none;background:#ffffff22;color:#fff;font-size:24px;line-height:1;cursor:pointer}
+#lb .x:hover,#rv .x:hover{background:#ffffff40}
+#lb .stage{position:absolute;inset:0;overflow:hidden;display:flex;align-items:center;justify-content:center}
+#lb img{max-width:96vw;max-height:92vh;object-fit:contain;transform-origin:0 0;user-select:none;-webkit-user-drag:none;will-change:transform;cursor:grab}
+#lb .hint{position:absolute;bottom:14px;left:0;right:0;text-align:center;color:#ffffffaa;font-size:12px;pointer-events:none}
+#rv{touch-action:auto}
+#rv .box{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:64px 12px 16px}
+#rv .frame{height:min(88vh,calc(94vw * 16 / 9));aspect-ratio:9/16;max-width:94vw;background:#000;border-radius:14px;overflow:hidden}
+#rv iframe,#rv video{width:100%;height:100%;border:0;display:block;background:#000}
+.redes{display:flex;flex-direction:column;align-items:center;gap:10px;margin:18px 0 0}
+.redes .sg{text-align:center;line-height:1.7;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--ochre)}
+.redes .ri{display:flex;gap:12px}
+.redes a{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#2b2621;border:1px solid #4a423a;color:var(--linen);text-decoration:none;transition:.15s}
+.redes a:hover{background:var(--ochre);color:#241c10;border-color:var(--ochre)}
+.redes svg{width:20px;height:20px}
+.big.edu{min-height:105px;height:105px;align-self:center;background-color:#3a2f25}
+.big.edu .ov{padding:14px 18px;gap:2px;background:linear-gradient(90deg,rgba(0,0,0,.8) 0%,rgba(0,0,0,.5) 60%,rgba(0,0,0,.2))}
+.big.edu .lbl{font-size:19px}
+.big.edu .cnt{font-size:12px}
+@media(max-width:560px){.big.edu{min-height:90px;height:90px}.big.edu .lbl{font-size:17px}}
+.edu-sec .mods{max-width:820px}
+.edu-sec .edu-intro{white-space:normal;max-width:820px}.edu-sec .edu-intro p{margin:0 0 10px}.edu-sec .edu-intro a{color:var(--ochre)}
+.edu-sec details{background:var(--linen);color:var(--ink);border-radius:14px;margin:0 0 14px;box-shadow:0 10px 26px rgba(0,0,0,.3);overflow:hidden}
+.edu-sec summary{cursor:pointer;list-style:none;padding:16px 46px 16px 18px;font-family:"Fraunces",serif;font-size:19px;font-weight:600;position:relative}
+.edu-sec summary::-webkit-details-marker{display:none}
+.edu-sec summary::after{content:"+";position:absolute;right:18px;top:12px;font-size:26px;color:var(--ochre)}
+.edu-sec details[open] summary::after{content:"–"}
+.edu-sec .mb{padding:2px 18px 16px;border-top:1px solid var(--line);font-size:15px;line-height:1.6}
+.edu-sec .mb h4{font-family:"Fraunces",serif;font-size:16px;margin:16px 0 6px}
+.edu-sec .mb ul{padding-left:20px;margin:6px 0}.edu-sec .mb li{margin:0 0 7px}
+.edu-sec .mb a{color:#7c2d27}
+.edu-sec .nota{color:#9b8e7c;font-size:13px;margin:18px 0 0}
+.envios{max-width:720px;margin:10px auto 0;padding:22px 18px 6px;border-top:1px solid #3a332c}
+.envios h2{font-family:"Fraunces",serif;font-weight:600;font-size:clamp(19px,3.5vw,23px);margin:0 0 4px;text-align:center}
+.envios .ei{color:#cdbfad;text-align:center;margin:0 auto 14px;max-width:640px;font-size:13px}
+.env-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;align-items:start}
+.env{background:var(--linen);color:var(--ink);border-radius:11px;overflow:hidden;box-shadow:0 6px 16px rgba(0,0,0,.28)}
+.env .eh{display:flex;gap:10px;align-items:center;padding:10px 12px}
+.env .lg{width:76px;height:38px;border-radius:7px;object-fit:cover;flex:none;display:block}
+.env .et{font-family:"Fraunces",serif;font-size:15px;font-weight:600;line-height:1.2}
+.env .es{font-size:11.5px;color:#7a6e5e;margin-top:2px}
+.env details{border-top:1px solid var(--line)}
+.env summary{cursor:pointer;list-style:none;padding:8px 36px 8px 12px;font-size:12.5px;font-weight:500;position:relative;color:#7c2d27}
+.env summary::-webkit-details-marker{display:none}
+.env summary::after{content:"+";position:absolute;right:12px;top:3px;font-size:20px;color:var(--ochre)}
+.env details[open] summary::after{content:"–"}
+.env .mb{padding:0 12px 12px;font-size:13px;line-height:1.6}
+.env .mb h4{font-family:"Fraunces",serif;font-size:16px;margin:14px 0 6px}
+.env .mb ul{padding-left:20px;margin:6px 0}.env .mb li{margin:0 0 7px}.env .mb p{margin:10px 0 0}
+.env .mb a{color:#7c2d27}
+.envios .nota{color:#9b8e7c;font-size:12px;text-align:center;margin:14px 0 0}
+.home-btns{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:16px}
+.big.fit{width:auto;height:260px;min-height:0;flex:none;max-width:100%;background:none}
+.big.fit .pic{display:block;height:100%;width:auto;max-width:calc(100vw - 36px);object-fit:cover}
+.big.edu{width:min(100%,380px);flex:none}
+@media(max-width:560px){.big.fit{height:auto;width:100%}.big.fit .pic{width:100%;height:auto;max-height:70vh;object-fit:contain}}
+</style></head><body>
+<header><div class="eyebrow">Javier Parra · Arte al óleo</div><h1>Catálogo de óleos</h1>
+<p class="sub">Elige una colección para ver las obras</p>
+<div class="redes"><span class="sg">Síguenos en redes · desde 2017</span><div class="ri"><a href="https://www.instagram.com/javierparrart" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg></a><a href="https://www.facebook.com/lienzoaloleo" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M13.5 21v-7.6h2.6l.4-3h-3V8.5c0-.9.3-1.5 1.6-1.5h1.6V4.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.9v3h2.6V21h3z"/></svg></a><a href="https://wa.me/573192493401" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20l1.3-4A8 8 0 1 1 8.6 19L4 20z"/><path d="M9 9.5c.3 1.9 1.7 3.4 3.6 4l1-1 2 .8c-.3 1.2-1.3 1.8-2.4 1.6A6.2 6.2 0 0 1 8.1 9.9c-.1-1.1.5-2.1 1.6-2.4l.8 2-1 1z" fill="currentColor" stroke="none"/></svg></a></div></div></header>
+<div id="portada" class="home"><div class="home-btns">
+        <button class="big fit" onclick="showSec('ultima')">
+          <img class="pic" src="fotos/vhxiptf.jpg" alt="">
+          <span class="ov"><span class="lbl">Mi última obra</span><span class="cnt">1 obra</span></span>
+        </button>
+        <button class="big fit" onclick="showSec('disponible')">
+          <img class="pic" src="fotos/6fnzwvp.jpg" alt="">
+          <span class="ov"><span class="lbl">Obra disponible</span><span class="cnt">19 obras</span></span>
+        </button>
+        <button class="big edu" onclick="showSec('educacion')" style="background-image:url(fotos/educacion.jpg)">
+          <span class="ov"><span class="lbl">Aprende: ¿óleo o impresión?</span><span class="cnt">Qué hace único a un óleo original</span></span>
+        </button></div></div>
+<section class="sec" id="sec-ultima">
+        <button class="back" onclick="showHome()">← Volver</button>
+        <h2>Mi última obra</h2><div class="gal">
+          <figure class="ob" data-id="vhxiptf" data-video=""><span class="no">01</span>
+            <div class="ph"><img src="fotos/vhxiptf.jpg" data-full="fotos/vhxiptf-g.jpg" alt="Atardecer parque timiza Bogotá, obra original Hecha a mano oleo sobre lienzo técnica espátula, 70 x 90 cms , 490 mil" loading="lazy"></div>
+            <figcaption>Atardecer parque timiza Bogotá, obra original Hecha a mano oleo sobre lienzo técnica espátula, 70 x 90 cms , 490 mil</figcaption></figure>
+          <figure class="ob" data-id="c3mnu8f" data-video=""><span class="no">02</span>
+            <div class="ph"><img src="fotos/c3mnu8f.jpg" data-full="fotos/c3mnu8f-g.jpg" alt="" loading="lazy"></div>
+            <figcaption></figcaption></figure></div></section>
+<section class="sec" id="sec-disponible">
+        <button class="back" onclick="showHome()">← Volver</button>
+        <h2>Obra disponible</h2><p class="sintro">Estas son las pinturas UNICAS  disponibles para entrega inmediata HECHAS A MANO, técnica  espátula, debajo de cada imagen esta la información </p><div class="gal">
+          <figure class="ob" data-id="6fnzwvp" data-video=""><span class="no">01</span>
+            <div class="ph"><img src="fotos/6fnzwvp.jpg" data-full="fotos/6fnzwvp-g.jpg" alt="Paris Torre Eiffel, 150 x 90  cms $ 890 mil hecho a mano" loading="lazy"></div>
+            <figcaption>Paris Torre Eiffel, 150 x 90  cms $ 890 mil hecho a mano</figcaption></figure>
+          <figure class="ob" data-id="u0hfhp1" data-video=""><span class="no">02</span>
+            <div class="ph"><img src="fotos/u0hfhp1.jpg" data-full="fotos/u0hfhp1-g.jpg" alt="" loading="lazy"></div>
+            <figcaption></figcaption></figure>
+          <figure class="ob" data-id="1ahaukv" data-video="https://youtube.com/shorts/nbeqS-gcsTI?feature=share"><span class="no">03</span>
+            <div class="ph"><img src="fotos/1ahaukv.jpg" data-full="fotos/1ahaukv-g.jpg" alt="Capitolio Washington, 150 x 90  cms    $ 890 mil hecho a mano" loading="lazy"></div>
+            <figcaption>Capitolio Washington, 150 x 90  cms    $ 890 mil hecho a mano<button class="reel" data-v="https://www.youtube.com/embed/nbeqS-gcsTI?autoplay=1&amp;rel=0&amp;playsinline=1" data-k="iframe" data-o="https://youtube.com/shorts/nbeqS-gcsTI?feature=share">▶ Ver reel</button></figcaption></figure>
+          <figure class="ob" data-id="6wa019k" data-video=""><span class="no">04</span>
+            <div class="ph"><img src="fotos/6wa019k.jpg" data-full="fotos/6wa019k-g.jpg" alt="" loading="lazy"></div>
+            <figcaption></figcaption></figure>
+          <figure class="ob" data-id="hzvuqa2" data-video=""><span class="no">05</span>
+            <div class="ph"><img src="fotos/hzvuqa2.jpg" data-full="fotos/hzvuqa2-g.jpg" alt="Oleo de 70 x 80 cms valor 390 mil" loading="lazy"></div>
+            <figcaption>Oleo de 70 x 80 cms valor 390 mil</figcaption></figure>
+          <figure class="ob" data-id="ietkux1" data-video=""><span class="no">06</span>
+            <div class="ph"><img src="fotos/ietkux1.jpg" data-full="fotos/ietkux1-g.jpg" alt="" loading="lazy"></div>
+            <figcaption></figcaption></figure>
+          <figure class="ob" data-id="o4gx6kr" data-video=""><span class="no">07</span>
+            <div class="ph"><img src="fotos/o4gx6kr.jpg" data-full="fotos/o4gx6kr-g.jpg" alt="Medidas 80 x 70  cms $ 390 mil, hecho a mano, calle 26 Bogotá" loading="lazy"></div>
+            <figcaption>Medidas 80 x 70  cms $ 390 mil, hecho a mano, calle 26 Bogotá</figcaption></figure>
+          <figure class="ob" data-id="flskxpy" data-video=""><span class="no">08</span>
+            <div class="ph"><img src="fotos/flskxpy.jpg" data-full="fotos/flskxpy-g.jpg" alt="Medidas 50 x 60  cms $ 190 mil hecho a mano" loading="lazy"></div>
+            <figcaption>Medidas 50 x 60  cms $ 190 mil hecho a mano</figcaption></figure>
+          <figure class="ob" data-id="s6a7i9n" data-video=""><span class="no">09</span>
+            <div class="ph"><img src="fotos/s6a7i9n.jpg" data-full="fotos/s6a7i9n-g.jpg" alt="" loading="lazy"></div>
+            <figcaption></figcaption></figure>
+          <figure class="ob" data-id="132vbzt" data-video=""><span class="no">10</span>
+            <div class="ph"><img src="fotos/132vbzt.jpg" data-full="fotos/132vbzt-g.jpg" alt="Medidas 80 x 70  cms $ 490 mil hecho a mano" loading="lazy"></div>
+            <figcaption>Medidas 80 x 70  cms $ 490 mil hecho a mano</figcaption></figure>
+          <figure class="ob" data-id="nd9wh73" data-video=""><span class="no">11</span>
+            <div class="ph"><img src="fotos/nd9wh73.jpg" data-full="fotos/nd9wh73-g.jpg" alt="" loading="lazy"></div>
+            <figcaption></figcaption></figure>
+          <figure class="ob" data-id="k2nqyvv" data-video=""><span class="no">12</span>
+            <div class="ph"><img src="fotos/k2nqyvv.jpg" data-full="fotos/k2nqyvv-g.jpg" alt="Medidas 100 x 110  cms $ 690 mil hecho a mano" loading="lazy"></div>
+            <figcaption>Medidas 100 x 110  cms $ 690 mil hecho a mano</figcaption></figure>
+          <figure class="ob" data-id="kb7gt31" data-video=""><span class="no">13</span>
+            <div class="ph"><img src="fotos/kb7gt31.jpg" data-full="fotos/kb7gt31-g.jpg" alt="" loading="lazy"></div>
+            <figcaption></figcaption></figure>
+          <figure class="ob" data-id="kifivga" data-video=""><span class="no">14</span>
+            <div class="ph"><img src="fotos/kifivga.jpg" data-full="fotos/kifivga-g.jpg" alt="Parque timiza  Bogotá atardecer, Medidas 70 x 90  cms $ 499 mil hecho a mano" loading="lazy"></div>
+            <figcaption>Parque timiza  Bogotá atardecer, Medidas 70 x 90  cms $ 499 mil hecho a mano</figcaption></figure>
+          <figure class="ob" data-id="p5wd528" data-video=""><span class="no">15</span>
+            <div class="ph"><img src="fotos/p5wd528.jpg" data-full="fotos/p5wd528-g.jpg" alt="" loading="lazy"></div>
+            <figcaption></figcaption></figure>
+          <figure class="ob" data-id="pyduhoi" data-video=""><span class="no">16</span>
+            <div class="ph"><img src="fotos/pyduhoi.jpg" data-full="fotos/pyduhoi-g.jpg" alt="Medidas 70 x 90  cms $ 490 mil hecho a mano" loading="lazy"></div>
+            <figcaption>Medidas 70 x 90  cms $ 490 mil hecho a mano</figcaption></figure>
+          <figure class="ob" data-id="vcdgzkq" data-video=""><span class="no">17</span>
+            <div class="ph"><img src="fotos/vcdgzkq.jpg" data-full="fotos/vcdgzkq-g.jpg" alt="" loading="lazy"></div>
+            <figcaption></figcaption></figure>
+          <figure class="ob" data-id="vbpocrr" data-video=""><span class="no">18</span>
+            <div class="ph"><img src="fotos/vbpocrr.jpg" data-full="fotos/vbpocrr-g.jpg" alt="" loading="lazy"></div>
+            <figcaption></figcaption></figure>
+          <figure class="ob" data-id="s5zfbqa" data-video=""><span class="no">19</span>
+            <div class="ph"><img src="fotos/s5zfbqa.jpg" data-full="fotos/s5zfbqa-g.jpg" alt="Medidas 100 x 130  cms $ 790 mil hecho a mano" loading="lazy"></div>
+            <figcaption>Medidas 100 x 130  cms $ 790 mil hecho a mano</figcaption></figure>
+          <figure class="ob" data-id="dav5lrb" data-video=""><span class="no">20</span>
+            <div class="ph"><img src="fotos/dav5lrb.jpg" data-full="fotos/dav5lrb-g.jpg" alt="" loading="lazy"></div>
+            <figcaption></figcaption></figure>
+          <figure class="ob" data-id="iw6p7gf" data-video=""><span class="no">21</span>
+            <div class="ph"><img src="fotos/iw6p7gf.jpg" data-full="fotos/iw6p7gf-g.jpg" alt="Medidas 50 x 70  cms $ 290 mil hecho a mano" loading="lazy"></div>
+            <figcaption>Medidas 50 x 70  cms $ 290 mil hecho a mano</figcaption></figure>
+          <figure class="ob" data-id="tp96i6b" data-video=""><span class="no">22</span>
+            <div class="ph"><img src="fotos/tp96i6b.jpg" data-full="fotos/tp96i6b-g.jpg" alt="Venecia Italia, 150 x 90  cms    $ 890 mil hecho a mano" loading="lazy"></div>
+            <figcaption>Venecia Italia, 150 x 90  cms    $ 890 mil hecho a mano</figcaption></figure>
+          <figure class="ob" data-id="u5ewget" data-video=""><span class="no">23</span>
+            <div class="ph"><img src="fotos/u5ewget.jpg" data-full="fotos/u5ewget-g.jpg" alt="" loading="lazy"></div>
+            <figcaption></figcaption></figure>
+          <figure class="ob" data-id="ghsxarx" data-video=""><span class="no">24</span>
+            <div class="ph"><img src="fotos/ghsxarx.jpg" data-full="fotos/ghsxarx-g.jpg" alt="Noches del puerto 140 x 90 cms, $790 mil, hecho a mano espátula" loading="lazy"></div>
+            <figcaption>Noches del puerto 140 x 90 cms, $790 mil, hecho a mano espátula</figcaption></figure>
+          <figure class="ob" data-id="yoxuwm3" data-video=""><span class="no">25</span>
+            <div class="ph"><img src="fotos/yoxuwm3.jpg" data-full="fotos/yoxuwm3-g.jpg" alt="" loading="lazy"></div>
+            <figcaption></figcaption></figure>
+          <figure class="ob" data-id="j41i79o" data-video=""><span class="no">26</span>
+            <div class="ph"><img src="fotos/j41i79o.jpg" data-full="fotos/j41i79o-g.jpg" alt="Oleo de 50 x 70 cms $ 290 mil Arcabuco Boyacá" loading="lazy"></div>
+            <figcaption>Oleo de 50 x 70 cms $ 290 mil Arcabuco Boyacá</figcaption></figure>
+          <figure class="ob" data-id="qgjmw6o" data-video=""><span class="no">27</span>
+            <div class="ph"><img src="fotos/qgjmw6o.jpg" data-full="fotos/qgjmw6o-g.jpg" alt="90 x 150 cms $890. mil, hecho a mano, técnica espátula POR ENCARGO " loading="lazy"></div>
+            <figcaption>90 x 150 cms $890. mil, hecho a mano, técnica espátula POR ENCARGO </figcaption></figure>
+          <figure class="ob" data-id="90wobi6" data-video=""><span class="no">28</span>
+            <div class="ph"><img src="fotos/90wobi6.jpg" data-full="fotos/90wobi6-g.jpg" alt="" loading="lazy"></div>
+            <figcaption></figcaption></figure>
+          <figure class="ob" data-id="1hfupt6" data-video=""><span class="no">29</span>
+            <div class="ph"><img src="fotos/1hfupt6.jpg" data-full="fotos/1hfupt6-g.jpg" alt=" POR ENCARGO  150 X 90 CMS $890 MIL" loading="lazy"></div>
+            <figcaption> POR ENCARGO  150 X 90 CMS $890 MIL</figcaption></figure>
+          <figure class="ob" data-id="mh3apdr" data-video=""><span class="no">30</span>
+            <div class="ph"><img src="fotos/mh3apdr.jpg" data-full="fotos/mh3apdr-g.jpg" alt="Oleo de 130 x 70 cms valor 590 mil POR ENCARGO" loading="lazy"></div>
+            <figcaption>Oleo de 130 x 70 cms valor 590 mil POR ENCARGO</figcaption></figure>
+          <figure class="ob" data-id="f1mah1v" data-video=""><span class="no">31</span>
+            <div class="ph"><img src="fotos/f1mah1v.jpg" data-full="fotos/f1mah1v-g.jpg" alt="Oleo de 120 x 80 cms valor 590 mil POR ENCARGO" loading="lazy"></div>
+            <figcaption>Oleo de 120 x 80 cms valor 590 mil POR ENCARGO</figcaption></figure>
+          <figure class="ob" data-id="54l9zhx" data-video=""><span class="no">32</span>
+            <div class="ph"><img src="fotos/54l9zhx.jpg" data-full="fotos/54l9zhx-g.jpg" alt="Oleo de 200 x 100 cms valor 1390.000 mil POR ENCARGO" loading="lazy"></div>
+            <figcaption>Oleo de 200 x 100 cms valor 1390.000 mil POR ENCARGO</figcaption></figure>
+          <figure class="ob" data-id="04qlo84" data-video=""><span class="no">33</span>
+            <div class="ph"><img src="fotos/04qlo84.jpg" data-full="fotos/04qlo84-g.jpg" alt="Oleo de 200 x 100 cms valor 1390.000 mil POR ENCARGO" loading="lazy"></div>
+            <figcaption>Oleo de 200 x 100 cms valor 1390.000 mil POR ENCARGO</figcaption></figure></div></section>
+<section class="sec edu-sec" id="sec-educacion">
+        <button class="back" onclick="showHome()">← Volver</button>
+        <h2>Óleo original vs. impresión</h2><div class="sintro edu-intro"><p><strong>¿Qué es el arte?</strong> La Real Academia Española lo define como la <a href="https://dle.rae.es/arte" target="_blank" rel="noopener">actividad que consiste en crear obras que, con recursos principalmente plásticos, visuales, sonoros o literarios, produzcan estimulación estética o intelectual</a>.</p>
+<p>El arte está en el acto de crear. Por eso: <strong>una impresión reproduce una obra de arte; un óleo original es la obra.</strong></p></div><div class="mods"><details open><summary>1. ¿Óleo o impresión?</summary><div class="mb"><ul><li><strong>Óleo original:</strong> pintado a mano. Existe una sola obra.</li><li><strong>Impresión sobre lienzo:</strong> la obra <a href="https://spikeprintstudio.org/?p=7421" target="_blank" rel="noopener">se copia, casi siempre con un proceso fotográfico, y se imprime con procesos comerciales como el giclée</a>. <a href="https://www.tfaoi.org/aa/9aa/9aa597.htm" target="_blank" rel="noopener">Puede llevar relieve para imitar las pinceladas de una pintura</a>.</li><li><strong>Impresión retocada:</strong> <a href="https://help.riseart.com/article/179-original-artworks" target="_blank" rel="noopener">aunque la firmen, la numeren o le pinten encima, sigue siendo una reproducción</a>.</li></ul>
+<h4>Características de un óleo original</h4>
+<ul><li><strong>Hecho a mano.</strong> Cada obra se pinta pincelada por pincelada, o con espátula, sobre lienzo y bastidor.</li><li><strong>Pieza única.</strong> Existe una sola obra; nadie más tiene ese cuadro.</li><li><strong>Textura propia.</strong> De cerca y con luz de lado se ven el relieve, las capas y las huellas del pincel o la espátula.</li><li><strong>El reverso cuenta su historia.</strong> <a href="https://www.austingallery.org/blog/original-art-vs-print" target="_blank" rel="noopener">Un original muestra grapas, tela cruda y con frecuencia notas o firma del artista</a>.</li><li><strong>Firmado por su autor.</strong> Cada obra de este catálogo lleva la firma de Javier Parra.</li></ul></div></details>
+<details><summary>2. Lo que dura y lo que se borra</summary><div class="mb"><ul><li>Un óleo bien hecho dura siglos: el <em>Retrato Arnolfini</em> de Jan van Eyck, <a href="https://www.nationalgallery.org.uk/data/0P5V-0001-0000-0000" target="_blank" rel="noopener">firmado y fechado en 1434</a>, sigue en un museo.</li><li>En Colombia, una impresión en lienzo de 80 × 120 cm cuesta entre 240 y 770 mil pesos, unos 370 mil en promedio. Por ejemplo: <a href="https://www.homecenter.com.co/homecenter-co/product/3109618/cuadro-canvas-luces-entre-sombras-12080/3109618/" target="_blank" rel="noopener">239.900 pesos en Homecenter</a> y <a href="https://www.falabella.com.co/falabella-co/product/129378294/Cuadro-En-Lienzo-Para-La-Sala-Colibri-115-120x80cm/129378295" target="_blank" rel="noopener">569.900 en oferta, 769.900 a precio normal, en Falabella</a>.</li><li>En gran formato se imprime con <a href="https://multimedia.3m.com/mws/media/1625269O/whitepaper-5-a-guide-to-digital-printing-spanish.pdf" target="_blank" rel="noopener">tintas de látex, solventes o ecosolventes, y UV</a>. <a href="https://www.rit.edu/ipi/dp3/publications" target="_blank" rel="noopener">Las de colorante pierden color más rápido, y las de pigmento tampoco son inmunes</a>.</li><li>Con luz indirecta, una impresión económica <a href="https://www.photographytalk.com/metal-prints-vs-canvas-prints-durability-50-years/" target="_blank" rel="noopener">empieza a perder color en unos 5 a 10 años</a>.</li><li>Junto a una ventana, entre 1 y 3 años. Incluso un fabricante grande le da a su propio lienzo <a href="https://www.mastoner.com/tienda/images/pdfs/Q8783AE-HP.pdf" target="_blank" rel="noopener">poco más de 1 año junto a una ventana, sin laminar</a>, y <a href="https://www.4over4.com/faqs/general/how-long-do-canvas-prints-last" target="_blank" rel="noopener">las impresiones sin protección en cuartos con mucho sol pueden decolorarse en pocos años</a>.</li><li>El color del óleo cambia con la luz del día por la forma en que <a href="https://www.sherwin-williams.com/painting-contractors/business-builders/project-profiles/sw-article-pro-themword" target="_blank" rel="noopener">cada pigmento refleja la luz</a>: <a href="https://www.sherwin-williams.com/architects-specifiers-designers/education/project-profiles/sw-article-pro-themword" target="_blank" rel="noopener">la de un bombillo de filamento tiene más amarillo y la fluorescente más azul</a>. Es parte de su encanto.</li></ul></div></details>
+<details><summary>3. Por qué vale lo que vale</summary><div class="mb"><ul><li><strong>Es única:</strong> nadie más tiene ese cuadro.</li><li><strong>El valor sigue al artista.</strong> La trayectoria de Javier Parra está documentada en <a href="https://www.instagram.com/javierparrart" target="_blank" rel="noopener">Instagram desde 2017</a>.</li><li><strong>Un ejemplo real:</strong> un óleo de Rita Letendre que <a href="https://www.waddingtons.ca/?p=27371" target="_blank" rel="noopener">había costado 200 dólares</a> <a href="https://www.waddingtons.ca/auction/canadian-inuit-fine-art-may-27-2019/gallery/lot/78/" target="_blank" rel="noopener">se subastó en 2019 por 28.800</a>.</li><li><strong>Hecho en taller:</strong> horas o días de trabajo por obra, pocas obras, cada una firmada e irrepetible.</li></ul></div></details>
+<details><summary>4. Reproducciones al óleo</summary><div class="mb"><ul><li><strong>Réplica de autor:</strong> el artista vuelve a pintar una obra suya. Van Gogh <a href="https://vangoghmuseum.nl/en/stories/the-painter-of-sunflowers" target="_blank" rel="noopener">llamó «repeticiones» a las nuevas versiones de sus <em>Girasoles</em></a>, y Munch hizo <a href="https://www.munchmuseet.no/en/The-Scream/" target="_blank" rel="noopener">cuatro versiones en color de <em>El grito</em></a>. En el siglo XIX, <a href="https://dbnl.org/tekst/_van012200001_01/_van012200001_01_0008.php" target="_blank" rel="noopener">las repeticiones se consideraban originales por derecho propio</a>.</li><li><strong>Copia a mano de otro artista:</strong> <a href="https://americanart.si.edu/blog/eye-level/2013/18/610/q-and-art-copies-artworks" target="_blank" rel="noopener">no es una falsificación: el falsificador busca engañar, y hay razones legítimas para copiar</a>. El Louvre tiene oficina de copistas <a href="https://www.louvre.fr/le-bureau-des-copistes" target="_blank" rel="noopener">desde su creación en 1793</a>.</li><li>Toda reproducción a mano es un óleo real, único, y se vende diciendo de quién es la obra original.</li></ul></div></details>
+<details><summary>5. De las cavernas al lienzo</summary><div class="mb"><ul><li><strong>Hace al menos 51.200 años · Sulawesi, Indonesia.</strong> <a href="https://news.griffith.edu.au/2024/07/04/cave-painting-in-indonesia-is-the-oldest-known-picture-story/" target="_blank" rel="noopener">La pintura narrativa más antigua que se conoce</a>: tres figuras humanas junto a un cerdo salvaje.</li><li><strong>Hace unos 36.000 años · Chauvet, Francia.</strong> <a href="https://www.smithsonianmag.com/history/france-chauvet-cave-makes-grand-debut-180954582/?page=2" target="_blank" rel="noopener">Cientos de animales pintados en una cueva</a>.</li><li><strong>Siglo VII · Bamiyán, Afganistán.</strong> <a href="https://www.nbcnews.com/news/amp/wbna24261371" target="_blank" rel="noopener">Los óleos más antiguos conocidos, posiblemente con aceite de nuez o amapola</a>.</li><li><strong>Siglo XII · Europa.</strong> <a href="https://www.metmuseum.org/toah/hd/optg/hd_optg.htm" target="_blank" rel="noopener">Aparece el aceite en la pintura del norte de Europa</a>.</li><li><strong>1434 · Jan van Eyck.</strong> <a href="https://www.nationalgallery.org.uk/research/research-resources/research-papers/the-restoration-of-margaret-the-artist-s-wife/van-eyck-s-handling-of-oil-paint" target="_blank" rel="noopener">No inventó el óleo, pero lo llevó a otro nivel</a> con <a href="https://dspace.library.uu.nl/handle/1874/218592" target="_blank" rel="noopener">capas finas y transparentes que hacen brillar el color</a>.</li><li><strong>1874 · Impresionismo, París.</strong> <a href="https://nga.gov/stories/what-is-impressionism-4-things-to-know.html" target="_blank" rel="noopener">El tubo de pintura volvió el óleo portátil y los pintores salieron al aire libre</a>.</li><li><strong>Siglo XX · Colombia.</strong> <a href="https://www.wikipedia.org/wiki/D%C3%A9bora_Arango" target="_blank" rel="noopener">Débora Arango</a>, <a href="https://www.radionacional.co/cultura/arte/arte-en-colombia-100-anos-del-expresionista-alejandro-obregon" target="_blank" rel="noopener">Alejandro Obregón</a> y <a href="https://sites.usp.br/portalatinoamericano/es/espanol-botero-fernando" target="_blank" rel="noopener">Fernando Botero</a>.</li><li><strong>Hoy · Taller Javier Parra.</strong> Impresionismo con toques expresionistas: la luz y el color de paisajes y ciudades, con la emoción de colores intensos. En su trabajo con espátula está presente la influencia de Leonid Afremov (1955–2019), <a href="https://www.artsy.net/artist/leonid-afremov" target="_blank" rel="noopener">que pintaba casi siempre con espátula y óleo</a>.</li></ul>
+<p>Pide por WhatsApp fotos de cerca, de lado y del reverso de cualquier obra.</p></div></details></div>
+        <p class="nota">Los enlaces llevan a las fuentes de cada dato.</p></section>
+<section class="envios" id="envios"><h2>Envíos</h2><p class="ei">Desde Bogotá a toda Colombia y al exterior.</p>
+  <div class="env-grid">
+    <div class="env"><div class="eh"><img class="lg" src="data:image/jpeg;base64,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KACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAlvf+Pyf/ro38zUVS3v/AB+T/wDXRv5moqCp/EwooooJCiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKALV5A/wBsn5X/AFjd/c1F5D+q/nRRQbTiuZh5D+q/nR5D+q/nRRQTyoPIf1X86PIf1X86KKA5UHkP6r+dHkP6r+dFFAcqDyH9V/OjyH9V/OiigOVB5D+q/nR5D+q/nRRQHKg8h/Vfzo8h/VfzoooDlQeQ/qv50eQ/qv50UUByoPIf1X86PIf1X86KKA5UHkP6r+dHkP6r+dFFAcqDyH9V/OjyH9V/OiigOVB5D+q/nR5D+q/nRRQHKg8h/Vfzo8h/VfzoooDlQeQ/qv50eQ/qv50UUByoPIf1X86PIf1X86KKA5UHkP6r+dHkP6r+dFFAcqDyH9V/OjyH9V/OiigOVB5D+q/nR5D+q/nRRQHKg8h/Vfzo8h/VfzoooDlQeQ/qv50eQ/qv50UUByo//9k=" alt=""><div><div class="et">Envíos a toda Colombia</div><div class="es">Desde Bogotá por Servientrega</div></div></div>
+      <details><summary>Ver detalles</summary><div class="mb"><ul><li>Enviamos desde Bogotá a toda Colombia por <strong>Servientrega</strong>.</li><li><strong>Tiempo:</strong> <a href="https://encolombia.com/economia/empresas/logistica/envio-de-servientrega/" target="_blank" rel="noopener">de 1 a 3 días hábiles</a>.</li><li><strong>Embalaje</strong> correcto para obra de arte.</li><li><strong>Seguro</strong> por el valor de la obra.</li></ul></div></details></div>
+    <div class="env"><div class="eh"><img class="lg" src="data:image/jpeg;base64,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" alt=""><div><div class="et">Envíos internacionales</div><div class="es">Puerta a puerta con DHL Express</div></div></div>
+      <details><summary>Ver detalles</summary><div class="mb"><h4>Tiempos</h4>
+<ul><li><strong>Estados Unidos, Canadá y parte de México:</strong> <a href="https://www.portafolio.co/negocios/empresas/nuevo-vuelo-de-dhl-express-conecta-a-ee-uu-en-24-horas-512723" target="_blank" rel="noopener">24 horas desde Colombia</a>.</li><li><strong>Resto del mundo:</strong> <a href="https://www.dhl.com/co-es/home/dhl-para-su-empresa/desafios-de-los-envios/navegar-por-la-expansion-del-transporte-internacional.html" target="_blank" rel="noopener">más de 220 países</a>; el tiempo depende del país de destino.</li></ul>
+<h4>Formas de envío</h4>
+<ul><li><strong>Con bastidor</strong>, en caja.</li><li><strong>Enrollada en tubo</strong>, sin bastidor, <a href="https://www.eurosender.com/es/empacar-enviar/obras-arte" target="_blank" rel="noopener">para obras grandes</a>.</li><li>Con embalaje correcto y seguro por el valor de la obra.</li></ul>
+<p>Escríbenos por WhatsApp con tu país y te cotizamos.</p></div></details></div></div>
+  <p class="nota">Los enlaces llevan a las fuentes de cada dato.</p></section>
+<footer>
+  <div class="t">Taller — Lienzo al óleo</div>
+  Barrio Timiza, Carrera 72 L # 40 C 24 · Bogotá<br>Atención con cita previa · entrega a domicilio · envíos a todo el país
+  <div class="links">
+    <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=Carrera+72L+%2340C-24%2C+Timiza%2C+Bogot%C3%A1%2C+Colombia" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg>Cómo llegar</a>
+    <a class="wa" href="https://wa.me/573192493401" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20l1.3-4A8 8 0 1 1 8.6 19L4 20z"/><path d="M9 9.5c.3 1.9 1.7 3.4 3.6 4l1-1 2 .8c-.3 1.2-1.3 1.8-2.4 1.6A6.2 6.2 0 0 1 8.1 9.9c-.1-1.1.5-2.1 1.6-2.4l.8 2-1 1z" fill="currentColor" stroke="none"/></svg>WhatsApp 319 249 3401</a>
+  </div>
+  <div class="soc">
+    <a href="https://www.instagram.com/javierparrart" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg></a>
+    <a href="https://www.facebook.com/lienzoaloleo" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M13.5 21v-7.6h2.6l.4-3h-3V8.5c0-.9.3-1.5 1.6-1.5h1.6V4.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.9v3h2.6V21h3z"/></svg></a>
+  </div>
+</footer>
+<div id="lb"><button class="x" onclick="closeLB()" aria-label="Cerrar">&times;</button><div class="stage" id="lbstage"><img id="lbimg" src="" alt=""></div><div class="hint">Rueda o pellizca para acercar &middot; doble toque para alternar &middot; arrastra para mover</div></div>
+<div id="rv"><button class="x" onclick="closeReel()" aria-label="Cerrar">&times;</button><div class="box" id="rvbox"><div class="frame" id="rvframe"></div></div></div>
+<script type="application/json" id="catalogo-meta">{"version":2,"cats":[{"k":"ultima","label":"Mi última obra","cover":null},{"k":"disponible","label":"Obra disponible","cover":null}],"intros":{"disponible":"Estas son las pinturas UNICAS  disponibles para entrega inmediata HECHAS A MANO, técnica  espátula, debajo de cada imagen esta la información "},"ajustes":{"eyebrow":"Javier Parra · Arte al óleo","titulo":"Catálogo de óleos","sub":"Elige una colección para ver las obras","siganos":"Síguenos en redes · desde 2017","volver":"← Volver","reel":"▶ Ver reel","taller":"Taller — Lienzo al óleo","contacto":"Barrio Timiza, Carrera 72 L # 40 C 24 · Bogotá\nAtención con cita previa · entrega a domicilio · envíos a todo el país","links":[{"texto":"Cómo llegar","url":"https://www.google.com/maps/search/?api=1&query=Carrera+72L+%2340C-24%2C+Timiza%2C+Bogot%C3%A1%2C+Colombia","claro":true},{"texto":"WhatsApp 319 249 3401","url":"https://wa.me/573192493401","claro":true},{"texto":"Facebook","url":"https://www.facebook.com/lienzoaloleo","claro":false},{"texto":"Instagram","url":"https://www.instagram.com/javierparrart","claro":false}]}}</script>
+<script>
+function showSec(k){document.getElementById('portada').style.display='none';
+  var s=document.querySelectorAll('section.sec');for(var i=0;i<s.length;i++)s[i].style.display='none';
+  document.getElementById('sec-'+k).style.display='block';window.scrollTo(0,0);}
+function showHome(){var s=document.querySelectorAll('section.sec');for(var i=0;i<s.length;i++)s[i].style.display='none';
+  document.getElementById('portada').style.display='block';window.scrollTo(0,0);}
+/* reels: solo se cargan al tocar el botón */
+(function(){
+  var rv=document.getElementById('rv'),fr=document.getElementById('rvframe');
+  window.openReel=function(src,kind,orig){
+    if(location.protocol==='file:'&&kind==='iframe'&&orig){window.open(orig,'_blank');return;}
+    fr.innerHTML=kind==='video'
+      ?'<video src="'+src+'" controls autoplay playsinline></video>'
+      :'<iframe src="'+src+'" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+    rv.classList.add('open');};
+  window.closeReel=function(){rv.classList.remove('open');fr.innerHTML='';};
+  document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('button.reel');if(b)openReel(b.getAttribute('data-v'),b.getAttribute('data-k'),b.getAttribute('data-o'));});
+  rv.addEventListener('click',function(e){if(e.target===rv||e.target.id==='rvbox')closeReel();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeReel();});
+})();
+(function(){
+  var lb=document.getElementById('lb'),im=document.getElementById('lbimg'),stage=document.getElementById('lbstage');
+  var scale=1,tx=0,ty=0,ptrs={},startDist=0,startScale=1,sx=0,sy=0,panning=false,lastTap=0;
+  function apply(){im.style.transform='translate('+tx+'px,'+ty+'px) scale('+scale+')';im.style.cursor=scale>1?'grab':'default';}
+  function reset(){scale=1;tx=0;ty=0;apply();}
+  window.openLB=function(src){im.src=src;lb.classList.add('open');reset();};
+  window.closeLB=function(){lb.classList.remove('open');};
+  document.addEventListener('click',function(e){if(e.target.matches&&e.target.matches('.ob img'))openLB(e.target.getAttribute('data-full')||e.target.src);});
+  lb.addEventListener('click',function(e){if(e.target===lb||e.target===stage)closeLB();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeLB();});
+  function zoomAt(cx,cy,f){var ns=Math.min(6,Math.max(1,scale*f));var r=im.getBoundingClientRect();var ox=(cx-r.left)/scale,oy=(cy-r.top)/scale;tx-=ox*(ns-scale);ty-=oy*(ns-scale);scale=ns;if(scale<=1){scale=1;tx=0;ty=0;}apply();}
+  stage.addEventListener('wheel',function(e){e.preventDefault();zoomAt(e.clientX,e.clientY,e.deltaY<0?1.15:0.87);},{passive:false});
+  function vals(){return Object.keys(ptrs).map(function(k){return ptrs[k];});}
+  function dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y);}
+  im.addEventListener('pointerdown',function(e){ptrs[e.pointerId]={x:e.clientX,y:e.clientY};im.setPointerCapture(e.pointerId);
+    if(Object.keys(ptrs).length===2){var p=vals();startDist=dist(p[0],p[1]);startScale=scale;}
+    else{panning=scale>1;sx=e.clientX-tx;sy=e.clientY-ty;var now=Date.now();if(now-lastTap<300){if(scale>1)reset();else zoomAt(e.clientX,e.clientY,2.4);}lastTap=now;}});
+  im.addEventListener('pointermove',function(e){if(!ptrs[e.pointerId])return;ptrs[e.pointerId]={x:e.clientX,y:e.clientY};var k=Object.keys(ptrs);
+    if(k.length===2){var p=vals();var d=dist(p[0],p[1]);var mx=(p[0].x+p[1].x)/2,my=(p[0].y+p[1].y)/2;var target=Math.min(6,Math.max(1,startScale*(d/startDist)));var r=im.getBoundingClientRect();var ox=(mx-r.left)/scale,oy=(my-r.top)/scale;tx-=ox*(target-scale);ty-=oy*(target-scale);scale=target;if(scale<=1){scale=1;tx=0;ty=0;}apply();}
+    else if(panning){tx=e.clientX-sx;ty=e.clientY-sy;apply();}});
+  function up(e){delete ptrs[e.pointerId];if(Object.keys(ptrs).length<2)startDist=0;panning=scale>1&&Object.keys(ptrs).length===1;}
+  im.addEventListener('pointerup',up);im.addEventListener('pointercancel',up);
+})();
+(function(){var p=document.querySelectorAll('.big.fit .pic');for(var i=0;i<p.length;i++){var b=p[i].previousElementSibling;if(b)b.style.backgroundImage='url('+p[i].src+')';}})();
+</script>
+</body></html>
